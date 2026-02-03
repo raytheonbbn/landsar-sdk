@@ -19,8 +19,6 @@ https://github.com/atapas/add-copyright.git
 
 package com.bbn.landsar.geospatial;
 
-import com.bbn.landsar.motionmodel.AreaDataType;
-
 import java.io.File;
 import java.util.Collection;
 
@@ -29,20 +27,13 @@ import java.util.Collection;
  * Currently assumed to be related to the bounding box and dataDownloaders, but could be extended.
  * 
  */
-public interface AdditionalData {
-	/**
-	 * Returns the area data type, see {@link com.bbn.landsar.motionmodel.AreaDataType} for
-	 * core types known by LandSAR, but custom types can be returned here as a new String
-	 * @return Area Data Type
-	 */
-	String getAreaDataType();
+public abstract class AdditionalData {
+	
 	
 	/**
 	 * re-loading Lost Person Instances using additional area data types is not supported yet
 	 * @param outputDir - directory in which to create a copy of the data on disk
 	 * @return - collection of files written to by this method. All should be children of the given outputDir
 	 */
-	Collection<File> writeFiles(File outputDir);
-
-	Object getValueLatLon(double latDeg, double lonDeg);
+	public abstract Collection<File> writeFiles(File outputDir);
 }

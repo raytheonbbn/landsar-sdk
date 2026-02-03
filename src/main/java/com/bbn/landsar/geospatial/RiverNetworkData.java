@@ -26,10 +26,9 @@ import java.util.LinkedList;
 import java.util.Map;
 import java.util.Set;
 
-import com.bbn.landsar.motionmodel.AreaDataType;
 import com.metsci.glimpse.util.geo.LatLonGeo;
 
-public class RiverNetworkData implements AdditionalData{
+public class RiverNetworkData extends AdditionalData{
     private Map<String, LinkedList<String>> wayIdToNodeIds;
     private Map<String, LatLonGeo> nodesToLatLon;
     private Map<String, Set<String>> nodeIdToWayIds;
@@ -65,19 +64,9 @@ public class RiverNetworkData implements AdditionalData{
         this.nodeIdToWayIds = nodeIdToWayIds;
     }
 
-    @Override
-    public String getAreaDataType() {
-        return AreaDataType.RIVERWAY;
-    }
-
-    @Override
+	@Override
 	public Collection<File> writeFiles(File outputDir) {
 		// TODO Auto-generated method stub
 		return Collections.emptyList();
 	}
-
-    @Override
-    public Object getValueLatLon(double latDeg, double lonDeg) {
-        return null;
-    }
 }
